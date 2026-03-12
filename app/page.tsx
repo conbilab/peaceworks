@@ -2,6 +2,82 @@
 
 import { useState } from "react";
 
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5tWMpXTAJz2Pc1ZvCrbuvuEciWAPoiQ6_XAF1VJ78RCakdrojb2j7jGOWu6HC7PP2/exec";
+
+function ContactForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [form, setForm] = useState({ name: "", contact: "", service: "", message: "" });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("sending");
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      setStatus("success");
+      setForm({ name: "", contact: "", service: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const inputClass = "w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500";
+  const labelClass = "mb-1 block text-sm font-medium text-zinc-300";
+
+  if (status === "success") {
+    return (
+      <div className="rounded-xl border border-emerald-500 bg-emerald-500/10 p-8 text-center">
+        <div className="mb-3 text-4xl">🎉</div>
+        <h3 className="mb-2 text-xl font-bold text-emerald-400">신청이 완료되었습니다!</h3>
+        <p className="text-zinc-400">빠른 시일 내에 연락드리겠습니다.</p>
+        <button onClick={() => setStatus("idle")} className="mt-4 text-sm text-zinc-500 underline">다시 신청하기</button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label className={labelClass}>이름 / 회사명</label>
+        <input name="name" type="text" required value={form.name} onChange={handleChange} className={inputClass} placeholder="이름 또는 회사명" />
+      </div>
+      <div>
+        <label className={labelClass}>연락처</label>
+        <input name="contact" type="tel" required value={form.contact} onChange={handleChange} className={inputClass} placeholder="연락 가능한 번호 또는 이메일" />
+      </div>
+      <div>
+        <label className={labelClass}>관심 서비스</label>
+        <select name="service" value={form.service} onChange={handleChange} className={inputClass}>
+          <option value="">선택해 주세요</option>
+          <option value="8단계 성장 코칭">8단계 성장 코칭</option>
+          <option value="광고 영상">우리 가게를 알리는 광고 영상</option>
+          <option value="이미지·상세페이지">팔리는 메뉴판·상품 이미지</option>
+          <option value="자동화 시스템">사장님 대신 일하는 자동화</option>
+          <option value="SNS·광고 대행">SNS·광고 대신 운영</option>
+          <option value="사업 전략 코칭">매출 올리는 사업 전략 코칭</option>
+          <option value="상품 개선">더 잘 팔리게 상품 개선</option>
+        </select>
+      </div>
+      <div>
+        <label className={labelClass}>문의 내용</label>
+        <textarea name="message" rows={4} value={form.message} onChange={handleChange} className={inputClass} placeholder="간단한 문의 내용을 적어주세요." />
+      </div>
+      {status === "error" && <p className="text-sm text-red-400">오류가 발생했습니다. 다시 시도해주세요.</p>}
+      <button type="submit" disabled={status === "sending"} className="w-full rounded-lg bg-emerald-500 py-3 font-medium text-zinc-900 transition hover:bg-emerald-400 disabled:opacity-60">
+        {status === "sending" ? "전송 중..." : "무료 진단 신청하기"}
+      </button>
+    </form>
+  );
+}
+
 const NAV_LINKS = [
   { href: "#hero", label: "홈" },
   { href: "#services", label: "서비스" },
@@ -584,83 +660,7 @@ export default function PeaceworksLandingPage() {
             지금 신청하시면 1시간 30분 무료로 사업을 진단해드립니다. 대전 지역
             소상공인만 신청 가능합니다.
           </p>
-          <form action="https://formspree.io/f/xpqyrzqd" method="post" className="space-y-4">
-            <div>
-              <label
-                htmlFor="name"
-                className="mb-1 block text-sm font-medium text-zinc-300"
-              >
-                이름 / 회사명
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                placeholder="이름 또는 회사명"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="contact"
-                className="mb-1 block text-sm font-medium text-zinc-300"
-              >
-                연락처
-              </label>
-              <input
-                id="contact"
-                name="contact"
-                type="tel"
-                required
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                placeholder="연락 가능한 번호 또는 이메일"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="service"
-                className="mb-1 block text-sm font-medium text-zinc-300"
-              >
-                관심 서비스
-              </label>
-              <select
-                id="service"
-                name="service"
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-zinc-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-              >
-                <option value="">선택해 주세요</option>
-                <option value="coaching">8단계 성장 코칭</option>
-                <option value="video">우리 가게를 알리는 광고 영상</option>
-                <option value="image">팔리는 메뉴판·상품 이미지</option>
-                <option value="automation">사장님 대신 일하는 자동화</option>
-                <option value="marketing">SNS·광고 대신 운영</option>
-                <option value="consulting">매출 올리는 사업 전략 코칭</option>
-                <option value="product">더 잘 팔리게 상품 개선</option>
-              </select>
-            </div>
-            <div>
-              <label
-                htmlFor="message"
-                className="mb-1 block text-sm font-medium text-zinc-300"
-              >
-                문의 내용
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={4}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-                placeholder="간단한 문의 내용을 적어주세요."
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full rounded-lg bg-emerald-500 py-3 font-medium text-zinc-900 transition hover:bg-emerald-400"
-            >
-              무료 진단 신청하기
-            </button>
-          </form>
+          <ContactForm />
         </div>
       </section>
 
