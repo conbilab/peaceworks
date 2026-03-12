@@ -584,7 +584,7 @@ export default function PeaceworksLandingPage() {
             지금 신청하시면 1시간 30분 무료로 사업을 진단해드립니다. 대전 지역
             소상공인만 신청 가능합니다.
           </p>
-          <form action="#" method="post" className="space-y-4">
+          <form action="https://formspree.io/f/xpqyrzqd" method="post" className="space-y-4">
             <div>
               <label
                 htmlFor="name"
