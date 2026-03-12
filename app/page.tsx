@@ -1,9 +1,33 @@
+"use client";
+
+import { useState } from "react";
+
+const NAV_LINKS = [
+  { href: "#hero", label: "홈" },
+  { href: "#services", label: "서비스" },
+  { href: "#how", label: "이렇게 도와드립니다" },
+  { href: "#pricing", label: "가격" },
+  { href: "#ceo", label: "대표소개" },
+  { href: "#portfolio", label: "포트폴리오" },
+  { href: "/services/coaching", label: "코칭" },
+  { href: "#contact", label: "문의" },
+];
+
 export default function PeaceworksLandingPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* 전역 배경: 은은한 그라디언트 베이스 */}
-      <div className="fixed inset-0 -z-20 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(16,185,129,0.12),transparent)]" />
-      <div className="fixed inset-0 -z-20 bg-[radial-gradient(ellipse_60%_40%_at_80%_100%,rgba(147,51,234,0.1),transparent)]" />
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 break-keep">
+      {/* 전체 페이지 은은한 그리드 패턴 (히어로 아래 섹션들 위에 표시) */}
+      <div
+        className="fixed inset-0 top-0 -z-10 h-full w-full opacity-[0.04]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)`,
+          backgroundSize: "32px 32px",
+        }}
+        aria-hidden
+      />
       {/* ========== 헤더 ========== */}
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -13,82 +37,85 @@ export default function PeaceworksLandingPage() {
           >
             피스웍스
           </a>
+          {/* 데스크탑: 가로 메뉴 */}
           <nav className="hidden gap-8 md:flex">
-            <a
-              href="#hero"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              홈
-            </a>
-            <a
-              href="#services"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              서비스
-            </a>
-            <a
-              href="#how"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              이렇게 도와드립니다
-            </a>
-            <a
-              href="#pricing"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              가격
-            </a>
-            <a
-              href="#ceo"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              대표소개
-            </a>
-            <a
-              href="#portfolio"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              포트폴리오
-            </a>
-            <a
-              href="/services/coaching"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              코칭
-            </a>
-            <a
-              href="#contact"
-              className="text-sm text-zinc-300 transition hover:text-emerald-400"
-            >
-              문의
-            </a>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm text-zinc-300 transition hover:text-emerald-400"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
+          {/* 모바일: 햄버거 버튼 */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-xl text-zinc-300 transition hover:bg-zinc-800 hover:text-white md:hidden"
+            aria-expanded={menuOpen}
+            aria-label="메뉴 열기"
+          >
+            ☰
+          </button>
         </div>
+        {/* 모바일: 세로 드롭다운 메뉴 */}
+        {menuOpen && (
+          <nav className="absolute left-0 right-0 top-16 border-t border-zinc-800 bg-zinc-950/98 shadow-xl md:hidden">
+            <div className="flex flex-col py-4">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="px-6 py-3 text-sm text-zinc-300 transition hover:bg-zinc-800 hover:text-emerald-400"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* ========== 히어로 ========== */}
       <section
         id="hero"
-        className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-16"
+        className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gray-900 px-4 pt-16"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-purple-950/30 to-emerald-950/25" />
-        <div className="absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[120px]" />
-        <div className="absolute bottom-1/4 right-0 h-80 w-80 rounded-full bg-purple-500/10 blur-[100px]" />
+        {/* 어두운 베이스 + emerald/purple 원형 빛 2개 (blur-3xl, opacity-20) */}
+        <div className="absolute inset-0 bg-gray-950" />
+        <div className="absolute left-1/2 top-1/4 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-emerald-500 opacity-20 blur-3xl" />
+        <div className="absolute bottom-1/4 right-0 h-[320px] w-[320px] rounded-full bg-purple-500 opacity-20 blur-3xl" />
+        {/* 미세한 grid 패턴 오버레이 */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)`,
+            backgroundSize: "24px 24px",
+          }}
+        />
         <div className="relative mx-auto max-w-4xl text-center">
           <span className="mb-4 inline-block rounded-full border border-emerald-500/50 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-400">
             대전 소상공인 전문
           </span>
           <h1 className="mb-6 text-3xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            <span className="block text-zinc-100">
-              대전 사장님, 10년차 마케터를
-            </span>
+            <span className="block text-zinc-100">사장님, 10년차 마케터를</span>
             <span className="block bg-gradient-to-r from-emerald-400 to-emerald-300 bg-clip-text text-transparent">
               월 50만원에 채용하세요
             </span>
           </h1>
-          <p className="mx-auto mb-10 max-w-2xl text-base text-zinc-400 lg:text-xl">
+          <p className="mx-auto mb-3 max-w-2xl text-base text-zinc-400 lg:text-xl">
             직원 뽑을 필요 없어요. 4대보험도 없어요. 성과 나는 마케팅만
             해드립니다.
+          </p>
+          <p className="mx-auto mb-10 flex items-center justify-center gap-2 text-sm text-emerald-400/90">
+            <span className="text-emerald-500">•</span>
+            대전 오프라인 미팅 가능
+            <span className="text-emerald-500">•</span>
+            전국 온라인 코칭 운영 중
           </p>
           <div className="flex flex-col justify-center gap-4 md:flex-row">
             <a
@@ -107,91 +134,151 @@ export default function PeaceworksLandingPage() {
         </div>
       </section>
 
+      {/* 구분선: skew 디바이더 */}
+      <div
+        className="h-5 w-full -skew-y-2 bg-gray-950 transform-gpu"
+        aria-hidden
+      />
+
       {/* ========== 서비스 소개 ========== */}
       <section
         id="services"
-        className="relative border-t border-zinc-800/80 py-20 px-4"
+        className="relative overflow-hidden bg-gray-950 py-24 px-4"
       >
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-emerald-950/15 via-transparent to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-64 bg-[radial-gradient(ellipse_80%_100%_at_50%_100%,rgba(16,185,129,0.08),transparent)] -z-10" />
+        {/* 왼쪽 상단 emerald 빛 번짐 */}
+        <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-emerald-500 opacity-15 blur-3xl -z-10" />
         <div className="relative mx-auto max-w-6xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-zinc-100 sm:text-4xl">
             서비스 소개
           </h2>
-          <p className="mx-auto mb-16 max-w-2xl text-center text-zinc-400">
-            사장님 사업에 바로 도움 되는 것들만 골랐습니다.
-          </p>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "우리 가게를 알리는 광고 영상",
-                desc: "인스타·유튜브에 올릴 영상 만들어드려요. 손님한테 더 많이 보여서 찾아오는 손님이 늘어납니다.",
-                icon: "🎬",
-                href: "/services/video",
-              },
-              {
-                title: "팔리는 메뉴판·상품 이미지 제작",
-                desc: "메뉴판, 상품 사진을 예쁘게 만들어드려요. 보기만 해도 구매하고 싶어지게 해서 매출에 도움이 됩니다.",
-                icon: "🖼️",
-                href: "/services/image",
-              },
-              {
-                title: "사장님 대신 일하는 자동화 시스템",
-                desc: "예약 확인, 알림 보내기 같은 반복 일을 자동으로 처리해드려요. 사장님이 손님 응대에만 집중할 수 있습니다.",
-                icon: "⚙️",
-                href: "/services/automation",
-              },
-              {
-                title: "SNS·광고 대신 운영해드립니다",
-                desc: "인스타, 페이스북, 네이버 광고를 대신 올리고 관리해드려요. 광고 잘 모르셔도 괜찮습니다.",
-                icon: "📢",
-                href: "/services/marketing",
-              },
-              {
-                title: "매출 올리는 사업 전략 코칭",
-                desc: "지금 사업을 점검하고, 어디를 손봐야 매출이 나는지 단계별로 같이 잡아드려요.",
-                icon: "📋",
-                href: "/services/business",
-              },
-              {
-                title: "더 잘 팔리게 상품 개선하기",
-                desc: "어떤 메뉴·상품을 어떻게 만들고 보여줘야 더 잘 팔리는지 컨설팅해드려요.",
-                icon: "📦",
-                href: "/services/product",
-              },
-              {
-                title: "8단계 성장 코칭",
-                desc: "검증된 비즈니스 성장 시스템으로 함께 성장합니다",
-                icon: "🏆",
-                href: "/services/coaching",
-              },
-            ].map((item, i) => (
-              <a
-                key={i}
-                href={item.href}
-                className="group block rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 transition hover:border-emerald-500/50 hover:bg-zinc-900 hover:shadow-lg hover:shadow-emerald-500/5"
-              >
-                <span className="mb-3 block text-2xl">{item.icon}</span>
-                <h3 className="mb-2 text-lg font-semibold text-zinc-100 group-hover:text-emerald-400">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-zinc-400">{item.desc}</p>
-                <p className="mt-3 text-xs font-medium text-emerald-400/90">
-                  자세히 보기 →
+
+          {/* 핵심 서비스: 8단계 성장 코칭 (emerald 강조 박스) */}
+          <div className="mb-16 overflow-hidden rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-emerald-950/50 via-emerald-900/30 to-teal-950/40 p-6 sm:p-8 md:p-10">
+            <div className="flex flex-col gap-8 md:flex-row">
+              {/* 왼쪽: 제목 + 설명 */}
+              <div className="md:flex-1 md:pr-6">
+                <p className="mb-2 text-sm font-medium uppercase tracking-wider text-emerald-400">
+                  핵심 서비스
                 </p>
-              </a>
-            ))}
+                <h3 className="mb-4 text-2xl font-bold text-zinc-100 sm:text-3xl">
+                  사장님 전담 8단계 성장 코칭
+                </h3>
+                <div className="space-y-2 text-zinc-300 sm:text-lg">
+                  <p>
+                    뇌과학·행동경제학·스토아 철학을 소상공인의 언어로 번역한
+                  </p>
+                  <p>피스웍스만의 검증된 비즈니스 성장 시스템입니다.</p>
+                  <p>
+                    코칭을 진행하면서 필요한 마케팅·영상·자동화를 단계적으로
+                    함께 실행합니다.
+                  </p>
+                </div>
+              </div>
+              {/* 오른쪽: 수치 뱃지 + 버튼 */}
+              <div className="flex flex-1 flex-col justify-between gap-6 md:pl-6">
+                <div className="grid grid-cols-2 gap-4">
+                  {[
+                    { value: "8단계", label: "성장 로드맵" },
+                    { value: "40주", label: "집중 코칭" },
+                    { value: "월 50만원", label: "투자 비용" },
+                    { value: "100명+", label: "상담·멘토링" },
+                  ].map((item, i) => (
+                    <div
+                      key={i}
+                      className="rounded-xl border-l-4 border-emerald-400/80 bg-emerald-500/10 px-4 py-3 text-center shadow-sm shadow-emerald-900/40"
+                    >
+                      <div className="text-lg font-bold text-emerald-300 sm:text-xl">
+                        {item.value}
+                      </div>
+                      <div className="mt-1 text-xs font-medium text-emerald-100/80">
+                        {item.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="md:text-right">
+                  <a
+                    href="/services/coaching"
+                    className="inline-block rounded-lg border-l-4 border-emerald-400 bg-emerald-500 px-6 py-3 font-medium text-zinc-900 shadow-sm shadow-emerald-900/40 transition hover:bg-emerald-400"
+                  >
+                    코칭 자세히 보기
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 구분선 + 코칭 과정에서 함께 실행하는 서비스들 */}
+          <div className="border-t border-zinc-800 pt-12">
+            <h3 className="mb-8 text-center text-lg font-semibold text-zinc-400 sm:text-xl">
+              코칭 과정에서 함께 실행하는 서비스들
+            </h3>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  title: "우리 가게를 알리는 광고 영상",
+                  desc: "인스타·유튜브용 영상 제작",
+                  icon: "🎬",
+                  href: "/services/video",
+                },
+                {
+                  title: "팔리는 메뉴판·상품 이미지 제작",
+                  desc: "메뉴판·상품 이미지 제작",
+                  icon: "🖼️",
+                  href: "/services/image",
+                },
+                {
+                  title: "사장님 대신 일하는 자동화 시스템",
+                  desc: "예약·알림·재고 자동화",
+                  icon: "⚙️",
+                  href: "/services/automation",
+                },
+                {
+                  title: "SNS·광고 대신 운영해드립니다",
+                  desc: "인스타·페이스북·네이버 광고 운영",
+                  icon: "📢",
+                  href: "/services/marketing",
+                },
+                {
+                  title: "매출 올리는 사업 전략 코칭",
+                  desc: "사업 점검·매출 전략 수립",
+                  icon: "📋",
+                  href: "/services/business",
+                },
+                {
+                  title: "더 잘 팔리게 상품 개선하기",
+                  desc: "상품·메뉴 포지셔닝·판매 개선",
+                  icon: "📦",
+                  href: "/services/product",
+                },
+              ].map((item, i) => (
+                <a
+                  key={i}
+                  href={item.href}
+                  className="group block rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 transition hover:border-emerald-500/50 hover:bg-zinc-900 hover:shadow-lg hover:shadow-emerald-500/5"
+                >
+                  <span className="mb-2 block text-xl">{item.icon}</span>
+                  <h4 className="mb-1 text-base font-semibold text-zinc-100 group-hover:text-emerald-400">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs text-zinc-400">{item.desc}</p>
+                  <p className="mt-2 text-xs font-medium text-emerald-400/90">
+                    자세히 보기 →
+                  </p>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
+      <div
+        className="h-5 w-full skew-y-2 bg-gray-900 transform-gpu"
+        aria-hidden
+      />
+
       {/* ========== 이렇게 도와드립니다 ========== */}
-      <section
-        id="how"
-        className="relative border-t border-zinc-800/80 py-20 px-4"
-      >
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-purple-950/15 via-transparent to-transparent" />
-        <div className="absolute right-0 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-purple-500/5 blur-[100px] -z-10" />
+      <section id="how" className="relative bg-gray-900 py-24 px-4">
         <div className="relative mx-auto max-w-4xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-zinc-100 sm:text-4xl">
             이렇게 도와드립니다
@@ -251,13 +338,13 @@ export default function PeaceworksLandingPage() {
         </div>
       </section>
 
+      <div
+        className="h-5 w-full skew-y-2 bg-gray-900 transform-gpu"
+        aria-hidden
+      />
+
       {/* ========== 대표자 소개 ========== */}
-      <section
-        id="ceo"
-        className="relative border-t border-zinc-800/80 py-20 px-4"
-      >
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:24px_24px]" />
-        <div className="absolute left-0 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-emerald-500/5 blur-[80px] -z-10" />
+      <section id="ceo" className="relative bg-gray-900 py-24 px-4">
         <div className="relative mx-auto max-w-4xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-zinc-100 sm:text-4xl">
             대표자 소개
@@ -312,8 +399,8 @@ export default function PeaceworksLandingPage() {
               </div>
             ))}
           </div>
-          {/* 본문 */}
-          <div className="mb-10 space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8">
+          {/* 본문: 모바일에서 문단 간격 넓게 + leading-relaxed */}
+          <div className="mb-10 space-y-4 max-sm:space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8">
             <p className="text-zinc-300 leading-relaxed">
               광고회사에서 1년 6개월간 마케팅 실무를 익히고, 이후 세차 기계 회사
               마케팅을 4년간 진두지휘해 매장 1개를 90개로 성장시켰습니다.
@@ -364,13 +451,18 @@ export default function PeaceworksLandingPage() {
         </div>
       </section>
 
+      <div
+        className="h-5 w-full -skew-y-2 bg-gray-950 transform-gpu"
+        aria-hidden
+      />
+
       {/* ========== 가격 ========== */}
       <section
         id="pricing"
-        className="relative border-t border-zinc-800/80 py-20 px-4"
+        className="relative overflow-hidden bg-gray-950 py-24 px-4"
       >
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-emerald-950/20 via-transparent to-transparent" />
-        <div className="absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[80px] -z-10" />
+        {/* 가운데 purple 빛 번짐 */}
+        <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500 opacity-15 blur-3xl -z-10" />
         <div className="relative mx-auto max-w-5xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-zinc-100 sm:text-4xl">
             가격
@@ -435,13 +527,13 @@ export default function PeaceworksLandingPage() {
         </div>
       </section>
 
+      <div
+        className="h-5 w-full -skew-y-2 bg-gray-950 transform-gpu"
+        aria-hidden
+      />
+
       {/* ========== 포트폴리오 ========== */}
-      <section
-        id="portfolio"
-        className="relative border-t border-zinc-800/80 py-20 px-4"
-      >
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-purple-950/10 to-transparent" />
-        <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-purple-500/10 blur-[100px] -z-10" />
+      <section id="portfolio" className="relative bg-gray-950 py-24 px-4">
         <div className="relative mx-auto max-w-6xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-zinc-100 sm:text-4xl">
             포트폴리오
@@ -472,13 +564,18 @@ export default function PeaceworksLandingPage() {
         </div>
       </section>
 
+      <div
+        className="h-5 w-full skew-y-2 bg-gray-900 transform-gpu"
+        aria-hidden
+      />
+
       {/* ========== 문의 폼 ========== */}
       <section
         id="contact"
-        className="relative border-t border-zinc-800/80 py-20 px-4"
+        className="relative overflow-hidden bg-gray-900 py-24 px-4"
       >
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-emerald-950/20 via-zinc-950 to-purple-950/20" />
-        <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/10 blur-[120px] -z-10" />
+        {/* 오른쪽 하단 emerald 빛 번짐 */}
+        <div className="absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-emerald-500 opacity-15 blur-3xl -z-10" />
         <div className="relative mx-auto max-w-xl">
           <h2 className="mb-4 text-center text-3xl font-bold text-zinc-100 sm:text-4xl">
             무료 사업 진단 신청
@@ -533,6 +630,7 @@ export default function PeaceworksLandingPage() {
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-zinc-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
               >
                 <option value="">선택해 주세요</option>
+                <option value="coaching">8단계 성장 코칭</option>
                 <option value="video">우리 가게를 알리는 광고 영상</option>
                 <option value="image">팔리는 메뉴판·상품 이미지</option>
                 <option value="automation">사장님 대신 일하는 자동화</option>
@@ -566,13 +664,17 @@ export default function PeaceworksLandingPage() {
         </div>
       </section>
 
+      <div
+        className="h-5 w-full -skew-y-2 bg-gray-950 transform-gpu"
+        aria-hidden
+      />
+
       {/* ========== 푸터 ========== */}
-      <footer className="relative border-t border-zinc-800/80 py-12 px-4">
-        <div className="absolute inset-0 -z-10 bg-zinc-950/95" />
+      <footer className="relative bg-gray-950 py-24 px-4">
         <div className="relative mx-auto max-w-6xl">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="text-xl font-bold text-emerald-400">피스웍스</div>
-            <nav className="flex gap-6 text-sm text-zinc-500">
+            <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-zinc-500 sm:gap-x-8">
               <a href="#services" className="transition hover:text-emerald-400">
                 서비스
               </a>
